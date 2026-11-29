@@ -1,0 +1,133 @@
+/* Moyenda Tour Guide — Admin dashboard enhancements */
+:root {
+  --admin-green: #123d32;
+  --admin-green-2: #1b5948;
+  --admin-gold: #d6a84b;
+  --admin-bg: #f3f6f9;
+}
+
+body:has(#app-view:not(.hidden)) {
+  background: var(--admin-bg);
+}
+
+.admin-top {
+  background: linear-gradient(110deg, #10382f, #1b5948) !important;
+  border-bottom: 3px solid var(--admin-gold);
+}
+
+.admin-top strong {
+  letter-spacing: .02em;
+}
+
+.admin-top button {
+  transition: background .2s ease, border-color .2s ease;
+}
+.admin-top button:hover {
+  background: rgba(255,255,255,.12);
+  border-color: #fff;
+}
+
+.admin-wrap {
+  max-width: 1240px;
+}
+
+.tabs {
+  gap: 9px;
+}
+.tabs button {
+  transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.tabs button:hover {
+  border-color: var(--admin-green-2);
+  color: var(--admin-green-2);
+  transform: translateY(-1px);
+}
+.tabs button.active {
+  background: var(--admin-green) !important;
+  border-color: var(--admin-green) !important;
+}
+
+.panel-admin {
+  border: 1px solid rgba(18,61,50,.07);
+  min-width: 0;
+}
+
+.panel-admin h1,
+.panel-admin h2,
+.panel-admin h3 {
+  color: var(--admin-green);
+}
+
+.panel-admin button,
+.panel-admin input,
+.panel-admin select,
+.panel-admin textarea {
+  max-width: 100%;
+}
+
+.panel-admin button {
+  transition: filter .2s ease, transform .2s ease;
+}
+.panel-admin button:hover {
+  filter: brightness(.97);
+}
+
+.panel-admin table {
+  min-width: 620px;
+}
+
+.panel-admin th {
+  background: #f7f9fa;
+}
+
+.panel-admin tr:hover td {
+  background: #fbfcfc;
+}
+
+.login-card {
+  border: 1px solid rgba(18,61,50,.08);
+}
+
+.login-card h1 {
+  color: var(--admin-green);
+}
+
+.login-card input:focus,
+.panel-admin input:focus,
+.panel-admin select:focus,
+.panel-admin textarea:focus {
+  outline: 2px solid rgba(214,168,75,.35);
+  border-color: var(--admin-gold);
+}
+
+.stat {
+  border: 1px solid rgba(18,61,50,.07);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.stat:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(16,56,47,.09);
+}
+
+@media (max-width: 700px) {
+  .admin-wrap {
+    padding-top: 18px;
+  }
+  .tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 2px 2px 10px;
+    scrollbar-width: thin;
+  }
+  .tabs button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .login-card {
+    margin: 28px 16px;
+    padding: 24px;
+  }
+  .panel-admin {
+    border-radius: 12px;
+  }
+}
