@@ -33,6 +33,7 @@
     $("login-view").classList.add("hidden");
     $("app-view").classList.remove("hidden");
     showTab("overview");
+    refreshBadges();
   }
 
   function verifyAdmin(session) {
@@ -85,6 +86,39 @@
       $("content").prepend(el("p", "admin-msg err", "Sign-out failed: " + errorText(error)));
     });
   });
+
+  /* ---- Icons (inline SVG, no external files) ---- */
+  var ICON_PATHS = {
+    dashboard: '<rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/>',
+    chart: '<path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+    calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/>',
+    mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+    box: '<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',
+    bed: '<path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/>',
+    pin: '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+    compass: '<circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-2.12 6.36-6.36 2.12 2.12-6.36z"/>',
+    image: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/>',
+    text: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',
+    palette: '<circle cx="13.5" cy="6.5" r=".6"/><circle cx="17.5" cy="10.5" r=".6"/><circle cx="8.5" cy="7.5" r=".6"/><circle cx="6.5" cy="12.5" r=".6"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.5-.7 1.5-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.8.7-1.5 1.5-1.5H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.8-10-8.8z"/>',
+    news: '<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8z"/>',
+    help: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/>',
+    alert: '<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>',
+    chat: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    camera: '<rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/>',
+    settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+    eye: '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/>',
+    globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+    phone: '<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M12 18h.01"/>',
+    clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+    link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
+    file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>'
+  };
+
+  function icon(name) {
+    return '<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" ' +
+      'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICON_PATHS[name] || "") + "</svg>";
+  }
 
   var SPECS = {
     packages: {
@@ -139,35 +173,63 @@
   };
 
   var TABS = [
-    { id: "overview", label: "Overview", render: renderOverview },
-    { id: "bookings", label: "Bookings", render: renderBookings },
-    { id: "inquiries", label: "Customer inquiries", render: renderInquiries },
-    { id: "packages", label: "Packages", render: function (c) { return renderContent(c, "packages"); } },
-    { id: "accommodation", label: "Accommodation", render: function (c) { return renderContent(c, "accommodation"); } },
-    { id: "destinations", label: "Destinations", render: function (c) { return renderContent(c, "destinations"); } },
-    { id: "activities", label: "Activities", render: function (c) { return renderContent(c, "activities"); } },
-    { id: "gallery", label: "Gallery", render: function (c) { return renderContent(c, "gallery_items"); } },
-    { id: "website-content", label: "Website content", render: function (c) { return renderContent(c, "website_content"); } },
-    { id: "backgrounds", label: "Page backgrounds", render: renderBackgrounds },
-    { id: "blog", label: "Blog", render: function (c) { return renderContent(c, "blog_posts"); } },
-    { id: "faq", label: "FAQ approval", render: function (c) { return renderContent(c, "faq_entries"); } },
-    { id: "unanswered", label: "Unanswered", render: renderUnanswered },
-    { id: "conversations", label: "Conversations", render: renderConversations },
-    { id: "sync", label: "Instagram", render: renderSync },
-    { id: "settings", label: "Business settings", render: renderSettings }
+    { id: "overview", label: "Overview", icon: icon("dashboard"), render: renderOverview },
+    { id: "visitors", label: "Visitors", icon: icon("chart"), render: renderVisitors },
+    { id: "bookings", label: "Bookings", icon: icon("calendar"), render: renderBookings },
+    { id: "inquiries", label: "Customer inquiries", icon: icon("mail"), render: renderInquiries },
+    { id: "packages", label: "Packages", icon: icon("box"), render: function (c) { return renderContent(c, "packages"); } },
+    { id: "accommodation", label: "Accommodation", icon: icon("bed"), render: function (c) { return renderContent(c, "accommodation"); } },
+    { id: "destinations", label: "Destinations", icon: icon("pin"), render: function (c) { return renderContent(c, "destinations"); } },
+    { id: "activities", label: "Activities", icon: icon("compass"), render: function (c) { return renderContent(c, "activities"); } },
+    { id: "gallery", label: "Gallery", icon: icon("image"), render: function (c) { return renderContent(c, "gallery_items"); } },
+    { id: "website-content", label: "Website content", icon: icon("text"), render: function (c) { return renderContent(c, "website_content"); } },
+    { id: "backgrounds", label: "Page backgrounds", icon: icon("palette"), render: renderBackgrounds },
+    { id: "blog", label: "Blog", icon: icon("news"), render: function (c) { return renderContent(c, "blog_posts"); } },
+    { id: "faq", label: "FAQ approval", icon: icon("help"), render: function (c) { return renderContent(c, "faq_entries"); } },
+    { id: "unanswered", label: "Unanswered", icon: icon("alert"), render: renderUnanswered },
+    { id: "conversations", label: "Conversations", icon: icon("chat"), render: renderConversations },
+    { id: "sync", label: "Instagram", icon: icon("camera"), render: renderSync },
+    { id: "settings", label: "Business settings", icon: icon("settings"), render: renderSettings }
   ];
 
-  function showTab(id) {
-    var tab = TABS.filter(function (item) { return item.id === id; })[0] || TABS[0];
+  window.moyendaAdmin = {
+    client: client, el: el, TABS: TABS, state: state, errorText: errorText, showTab: showTab,
+    canWrite: canWrite, headRow: headRow, cell: cell, wrap: wrap, count: count, current: "overview"
+  };
+
+  function renderNav(activeId) {
     var nav = $("tabs");
     nav.textContent = "";
     TABS.forEach(function (item) {
-      var button = el("button", item.id === tab.id ? "active" : "", item.label);
+      var button = el("button", item.id === activeId ? "active" : "", item.label);
+      if (item.icon) button.insertAdjacentHTML("afterbegin", item.icon);
+      if (item.badge) button.appendChild(el("span", "badge", String(item.badge)));
       button.type = "button";
-      button.setAttribute("aria-current", item.id === tab.id ? "page" : "false");
+      button.setAttribute("aria-current", item.id === activeId ? "page" : "false");
       button.addEventListener("click", function () { showTab(item.id); });
       nav.appendChild(button);
     });
+    var active = nav.querySelector("button.active");
+    if (active && active.scrollIntoView) active.scrollIntoView({ block: "nearest", inline: "center" });
+  }
+
+  /* Red counters on the tabs that need attention (new bookings, inquiries, open questions). */
+  function refreshBadges() {
+    Promise.all([
+      count("bookings", [["status", "requested"]]),
+      count("customer_inquiries", [["status", "new"]]),
+      count("unanswered_questions", [["status", "open"]])
+    ]).then(function (values) {
+      var map = { bookings: values[0], inquiries: values[1], unanswered: values[2] };
+      TABS.forEach(function (tab) { tab.badge = map[tab.id] || 0; });
+      renderNav(window.moyendaAdmin.current);
+    }).catch(function () {});
+  }
+
+  function showTab(id) {
+    var tab = TABS.filter(function (item) { return item.id === id; })[0] || TABS[0];
+    window.moyendaAdmin.current = tab.id;
+    renderNav(tab.id);
     var content = $("content");
     content.textContent = "Loading...";
     Promise.resolve(tab.render(content)).catch(function (error) {
@@ -185,34 +247,269 @@
     });
   }
 
+  /* ---- Overview and Visitors ---- */
+  var VISITOR_DAYS = 30;
+
+  function loadSummary(days) {
+    return client.rpc("analytics_summary", { p_days: days }).then(function (result) {
+      if (result.error) return { error: result.error };
+      return { data: result.data };
+    });
+  }
+
+  function fmt(number) {
+    return Number(number || 0).toLocaleString();
+  }
+
+  function fmtDay(value) {
+    var date = new Date(String(value) + "T00:00:00");
+    return isNaN(date) ? String(value) : date.toLocaleDateString(undefined, { day: "numeric", month: "short" });
+  }
+
+  function pageName(key) {
+    var found = BG_PAGES.filter(function (pair) { return pair[0] === key; })[0];
+    return found && key !== "all" ? found[1] : key;
+  }
+
+  function sentence(text) {
+    text = String(text || "");
+    return text.charAt(0).toUpperCase() + text.slice(1);
+  }
+
+  function setupNotice(error) {
+    var box = el("div", "notice");
+    box.appendChild(el("strong", null, "Visitor tracking is not set up yet."));
+    box.appendChild(el("p", null, "Run supabase/migrations/004_analytics_and_settings.sql once in the Supabase SQL Editor, then reload this page. Visits appear after people open public pages."));
+    if (error && error.message) box.appendChild(el("small", null, "Details: " + error.message));
+    return box;
+  }
+
+  function statCard(iconName, label, value, tone, tabId) {
+    var card = el(tabId ? "button" : "div", "dash-card tone-" + (tone || "green"));
+    if (tabId) {
+      card.type = "button";
+      card.addEventListener("click", function () { showTab(tabId); });
+    }
+    var badge = el("span", "dash-ico");
+    badge.innerHTML = icon(iconName);
+    var body = el("span", "dash-body");
+    body.appendChild(el("strong", null, fmt(value)));
+    body.appendChild(el("span", "dash-label", label));
+    card.appendChild(badge);
+    card.appendChild(body);
+    return card;
+  }
+
+  function panel(title, iconName) {
+    var box = el("section", "dash-panel");
+    var head = el("h3", "dash-panel-title");
+    if (iconName) { var holder = el("span", "dash-panel-ico"); holder.innerHTML = icon(iconName); head.appendChild(holder); }
+    head.appendChild(document.createTextNode(title));
+    box.appendChild(head);
+    return box;
+  }
+
+  function dayChart(daily) {
+    var max = 1;
+    daily.forEach(function (day) { if (day.views > max) max = day.views; });
+    var chart = el("div", "daychart");
+    var bars = el("div", "daybars");
+    daily.forEach(function (day) {
+      var col = el("div", "daycol");
+      col.title = fmtDay(day.day) + ": " + fmt(day.views) + " page views, " + fmt(day.visitors) + " visitors";
+      var bar = el("span", "daybar");
+      bar.style.height = (day.views ? Math.max(4, Math.round(day.views / max * 100)) : 1) + "%";
+      col.appendChild(bar);
+      bars.appendChild(col);
+    });
+    chart.appendChild(bars);
+    if (daily.length) {
+      var axis = el("div", "dayaxis");
+      axis.appendChild(el("span", null, fmtDay(daily[0].day)));
+      if (daily.length > 2) axis.appendChild(el("span", null, fmtDay(daily[Math.floor(daily.length / 2)].day)));
+      axis.appendChild(el("span", null, fmtDay(daily[daily.length - 1].day)));
+      chart.appendChild(axis);
+    }
+    return chart;
+  }
+
+  function barList(title, iconName, rows, total, labelFn) {
+    var box = panel(title, iconName);
+    if (!rows || !rows.length) {
+      box.appendChild(el("p", "form-note", "No data yet."));
+      return box;
+    }
+    var max = rows[0].views || 1;
+    var list = el("ul", "barlist");
+    rows.slice(0, 8).forEach(function (row) {
+      var item = el("li");
+      var top = el("div", "barlist-top");
+      top.appendChild(el("span", "barlist-name", labelFn ? labelFn(row) : row.name));
+      var share = total ? Math.round(row.views / total * 100) : 0;
+      top.appendChild(el("span", "barlist-num", fmt(row.views) + " \u00B7 " + share + "%"));
+      item.appendChild(top);
+      var track = el("div", "barlist-track");
+      var fill = el("span", "barlist-fill");
+      fill.style.width = Math.max(3, Math.round(row.views / max * 100)) + "%";
+      track.appendChild(fill);
+      item.appendChild(track);
+      list.appendChild(item);
+    });
+    box.appendChild(list);
+    return box;
+  }
+
+  function where(row) {
+    var parts = [];
+    if (row.city) parts.push(row.city);
+    if (row.country) parts.push(row.country);
+    return parts.length ? parts.join(", ") : "Unknown";
+  }
+
+  function pill(status) {
+    return el("span", "pill pill-" + String(status || "").replace(/[^a-z]/g, ""), sentence(status));
+  }
+
+  function miniTable(headers, rows) {
+    var table = el("table", "mini-table");
+    table.appendChild(headRow(headers));
+    var body = el("tbody");
+    rows.forEach(function (cells) {
+      var tr = el("tr");
+      cells.forEach(function (value) {
+        if (value && value.nodeType) { var td = el("td"); td.appendChild(value); tr.appendChild(td); }
+        else tr.appendChild(cell(value));
+      });
+      body.appendChild(tr);
+    });
+    table.appendChild(body);
+    return wrap(table);
+  }
+
   function renderOverview(content) {
     return Promise.all([
-      count("conversations"),
-      count("messages", [["role", "user"]]),
-      count("unanswered_questions", [["status", "open"]]),
       count("bookings", [["status", "requested"]]),
       count("customer_inquiries", [["status", "new"]]),
+      count("unanswered_questions", [["status", "open"]]),
+      count("conversations"),
+      count("packages", [["status", "published"]]),
       count("faq_entries", [["status", "approved"]]),
-      count("faq_entries", [["status", "draft"]])
-    ]).then(function (values) {
+      loadSummary(14),
+      client.from("bookings").select("created_at,full_name,activity,destination,status").order("created_at", { ascending: false }).limit(5),
+      client.from("customer_inquiries").select("created_at,name,subject,status").order("created_at", { ascending: false }).limit(5)
+    ]).then(function (v) {
+      var summary = v[6];
       content.textContent = "";
-      content.appendChild(el("h2", null, "Overview"));
-      var grid = el("div", "stat-grid");
-      [
-        ["Conversations", values[0]],
-        ["Visitor questions", values[1]],
-        ["Open unanswered questions", values[2]],
-        ["Booking requests", values[3]],
-        ["New customer inquiries", values[4]],
-        ["Approved FAQ entries", values[5]],
-        ["FAQ drafts", values[6]]
-      ].forEach(function (pair) {
-        var card = el("div", "stat");
-        card.appendChild(el("strong", null, String(pair[1])));
-        card.appendChild(el("span", null, pair[0]));
-        grid.appendChild(card);
+
+      var head = el("div", "dash-head");
+      var titles = el("div");
+      titles.appendChild(el("h2", null, "Welcome back"));
+      titles.appendChild(el("p", "form-note", new Date().toLocaleDateString(undefined, { weekday: "long", year: "numeric", month: "long", day: "numeric" })));
+      head.appendChild(titles);
+      content.appendChild(head);
+
+      var cards = el("div", "dash-cards");
+      if (summary.data) {
+        cards.appendChild(statCard("eye", "Page views today", summary.data.today_views, "blue", "visitors"));
+        cards.appendChild(statCard("users", "Visitors (14 days)", summary.data.unique_visitors, "purple", "visitors"));
+      }
+      cards.appendChild(statCard("calendar", "New booking requests", v[0], "gold", "bookings"));
+      cards.appendChild(statCard("mail", "New inquiries", v[1], "red", "inquiries"));
+      cards.appendChild(statCard("alert", "Open unanswered questions", v[2], "red", "unanswered"));
+      cards.appendChild(statCard("chat", "AI guide conversations", v[3], "blue", "conversations"));
+      cards.appendChild(statCard("box", "Published packages", v[4], "green", "packages"));
+      cards.appendChild(statCard("help", "Approved FAQ entries", v[5], "green", "faq"));
+      content.appendChild(cards);
+
+      var chartPanel = panel("Page views, last 14 days", "chart");
+      if (summary.data) {
+        chartPanel.appendChild(dayChart(summary.data.daily || []));
+        var more = el("button", "mini", "See full visitor report");
+        more.type = "button";
+        more.addEventListener("click", function () { showTab("visitors"); });
+        chartPanel.appendChild(more);
+      } else {
+        chartPanel.appendChild(setupNotice(summary.error));
+      }
+      content.appendChild(chartPanel);
+
+      var columns = el("div", "dash-cols");
+
+      var bookingPanel = panel("Latest booking requests", "calendar");
+      var bookingRows = v[7].data || [];
+      if (!bookingRows.length) bookingPanel.appendChild(el("p", "form-note", "No booking requests yet."));
+      else bookingPanel.appendChild(miniTable(["Received", "Name", "Trip", "Status"], bookingRows.map(function (row) {
+        return [new Date(row.created_at).toLocaleDateString(), row.full_name,
+          (row.activity || "") + (row.destination ? " / " + row.destination : ""), pill(row.status)];
+      })));
+      columns.appendChild(bookingPanel);
+
+      var inquiryPanel = panel("Latest customer inquiries", "mail");
+      var inquiryRows = v[8].data || [];
+      if (!inquiryRows.length) inquiryPanel.appendChild(el("p", "form-note", "No customer inquiries yet."));
+      else inquiryPanel.appendChild(miniTable(["Received", "Name", "Subject", "Status"], inquiryRows.map(function (row) {
+        return [new Date(row.created_at).toLocaleDateString(), row.name, row.subject, pill(row.status)];
+      })));
+      columns.appendChild(inquiryPanel);
+
+      content.appendChild(columns);
+    });
+  }
+
+  function renderVisitors(content) {
+    return loadSummary(VISITOR_DAYS).then(function (summary) {
+      content.textContent = "";
+      var head = el("div", "dash-head");
+      head.appendChild(el("h2", null, "Visitors"));
+      var range = el("select", "range-select");
+      range.setAttribute("aria-label", "Report period");
+      [[7, "Last 7 days"], [30, "Last 30 days"], [90, "Last 90 days"], [365, "Last 12 months"]].forEach(function (pair) {
+        var option = el("option", null, pair[1]);
+        option.value = String(pair[0]);
+        if (pair[0] === VISITOR_DAYS) option.selected = true;
+        range.appendChild(option);
       });
+      range.addEventListener("change", function () { VISITOR_DAYS = Number(range.value); showTab("visitors"); });
+      head.appendChild(range);
+      content.appendChild(head);
+
+      if (!summary.data) { content.appendChild(setupNotice(summary.error)); return; }
+      var d = summary.data;
+
+      content.appendChild(el("p", "form-note", "Anonymous counts only. Each browser is counted once per page per visit. Location is country and city, taken from the visitor's connection; no IP address is stored. Browsers with Do Not Track are not counted."));
+
+      var cards = el("div", "dash-cards");
+      cards.appendChild(statCard("eye", "Page views", d.total_views, "blue"));
+      cards.appendChild(statCard("users", "Unique visitors", d.unique_visitors, "purple"));
+      cards.appendChild(statCard("clock", "Page views today", d.today_views, "gold"));
+      cards.appendChild(statCard("globe", "Countries", (d.countries || []).filter(function (c) { return c.name !== "Unknown"; }).length, "green"));
+      cards.appendChild(statCard("chart", "All-time page views", d.all_time_views, "red"));
+      content.appendChild(cards);
+
+      if (!d.total_views) {
+        content.appendChild(el("p", "notice", "No visits recorded in this period yet. Open a public page (not the admin) in a normal browser window and check back."));
+      }
+
+      var chartPanel = panel("Page views per day", "chart");
+      chartPanel.appendChild(dayChart(d.daily || []));
+      content.appendChild(chartPanel);
+
+      var grid = el("div", "dash-cols");
+      grid.appendChild(barList("Top countries", "globe", d.countries, d.total_views));
+      grid.appendChild(barList("Top cities", "pin", d.cities, d.total_views, function (row) {
+        return row.name + (row.country && row.name !== "Unknown" ? ", " + row.country : "");
+      }));
+      grid.appendChild(barList("Most visited pages", "file", d.pages, d.total_views, function (row) { return pageName(row.name); }));
+      grid.appendChild(barList("Devices", "phone", d.devices, d.total_views, function (row) { return sentence(row.name); }));
+      grid.appendChild(barList("Where visitors came from", "link", d.referrers, d.total_views));
       content.appendChild(grid);
+
+      var recent = panel("Latest visits", "clock");
+      if (!(d.recent || []).length) recent.appendChild(el("p", "form-note", "No visits yet."));
+      else recent.appendChild(miniTable(["When", "Page", "Location", "Device"], d.recent.map(function (row) {
+        return [new Date(row.created_at).toLocaleString(), pageName(row.page), where(row), sentence(row.device)];
+      })));
+      content.appendChild(recent);
     });
   }
 
@@ -718,6 +1015,7 @@
     client.from(table).update(body).eq("id", id).then(function (result) {
       if (result.error) throw result.error;
       button.textContent = "Saved";
+      refreshBadges();
       window.setTimeout(function () { button.textContent = "Save"; button.disabled = false; }, 1200);
     }).catch(function (error) {
       window.alert(errorText(error));
@@ -796,4 +1094,8 @@
       showLogin("Could not verify your session: " + errorText(error));
     });
   }
+
+  var extra = document.createElement("script");
+  extra.src = "assets/js/admin-extra.js?v=2";
+  document.head.appendChild(extra);
 })();
