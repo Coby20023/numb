@@ -187,6 +187,15 @@
 
   function applyBackground(bg) {
     if (!hasBg(bg)) return;
+    /* Let the page background show through the tinted sections instead of being hidden by them. */
+    document.body.classList.add("has-custom-bg");
+    if (!document.getElementById("moyenda-bg-style")) {
+      var rules = document.createElement("style");
+      rules.id = "moyenda-bg-style";
+      rules.textContent = "body.has-custom-bg .section-alt{background:rgba(234,244,250,.86)}" +
+        ":root[data-theme=\"dark\"] body.has-custom-bg .section-alt{background:rgba(20,40,59,.86)}";
+      document.head.appendChild(rules);
+    }
     var style = document.body.style;
     if (/^#[0-9a-f]{3,8}$/i.test(bg.color || "")) style.backgroundColor = bg.color;
     var image = "";
@@ -219,7 +228,14 @@
     var hasContent = document.querySelector("[data-site-content]");
 
     if (!/admin(\.html)?$/i.test(location.pathname)) {
-      try { if (configureClient()) loadBackground().catch(function () {}); } catch (e) {}
+      try {
+        if (configureClient()) {
+          loadBackground().catch(function () {});
+          var tracker = document.createElement("script");
+          tracker.src = "assets/js/track.js";
+          document.head.appendChild(tracker);
+        }
+      } catch (e) {}
     }
 
     if (!sections.length && !hasContent) return;
