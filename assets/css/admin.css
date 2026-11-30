@@ -1,4 +1,3 @@
-
 /* =====================================================
    MOYENDA TOURGUIDE — ADMIN DASHBOARD REDESIGN
    Mobile-first | Emerald | White | Gold
@@ -501,4 +500,330 @@ textarea:focus-visible {
 
 [hidden] {
   display: none !important;
+}
+
+/* =====================================================
+   DASHBOARD UPGRADE: icons, stat cards, visitor charts
+   ===================================================== */
+
+#tabs button .ico {
+  margin-right: 7px;
+  vertical-align: -4px;
+}
+
+#tabs .badge {
+  display: inline-block;
+  min-width: 20px;
+  margin-left: 8px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: #d64545;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: center;
+}
+
+#content .dash-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+#content .dash-head h2 {
+  margin-top: 0;
+}
+
+#content .range-select {
+  min-width: 160px;
+  cursor: pointer;
+}
+
+#content .dash-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin: 16px 0 22px;
+}
+
+#content .dash-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 16px;
+  background: var(--admin-card);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius);
+  box-shadow: var(--admin-shadow);
+  color: var(--admin-text);
+  font: inherit;
+  text-align: left;
+}
+
+#content button.dash-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 25px rgba(20, 55, 40, .1);
+}
+
+#content .dash-ico {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: var(--admin-green-light);
+  color: var(--admin-green);
+}
+
+#content .dash-ico svg {
+  width: 22px;
+  height: 22px;
+}
+
+#content .dash-card.tone-gold .dash-ico { background: #fbf1da; color: #9a7020; }
+#content .dash-card.tone-red .dash-ico { background: #fde8e6; color: #b83a32; }
+#content .dash-card.tone-blue .dash-ico { background: #e3f0fb; color: #1c6f9e; }
+#content .dash-card.tone-purple .dash-ico { background: #efe9fb; color: #6a4bb5; }
+
+#content .dash-body {
+  display: grid;
+  min-width: 0;
+}
+
+#content .dash-body strong {
+  font-size: 26px;
+  line-height: 1.1;
+  color: var(--admin-text);
+}
+
+#content .dash-label {
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: var(--admin-muted);
+}
+
+#content .dash-panel {
+  margin: 0 0 18px;
+  padding: 18px;
+  background: var(--admin-card);
+  border: 1px solid var(--admin-border);
+  border-radius: var(--admin-radius);
+  box-shadow: var(--admin-shadow);
+  min-width: 0;
+}
+
+#content .dash-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 750;
+  color: var(--admin-green-dark);
+}
+
+#content .dash-panel-ico {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--admin-green-light);
+  color: var(--admin-green);
+}
+
+#content .dash-panel-ico svg {
+  width: 16px;
+  height: 16px;
+}
+
+#content .dash-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+#content .dash-cols .dash-panel {
+  margin-bottom: 0;
+}
+
+#content .dash-cols + .dash-panel,
+#content .dash-panel + .dash-cols,
+#content .dash-cols + .dash-cols {
+  margin-top: 18px;
+}
+
+/* Daily bar chart */
+
+#content .daychart {
+  width: 100%;
+}
+
+#content .daybars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 150px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--admin-border);
+}
+
+#content .daycol {
+  flex: 1 1 0;
+  min-width: 2px;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+
+#content .daybar {
+  display: block;
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(180deg, var(--admin-green), #2f9b7c);
+  opacity: .88;
+}
+
+#content .daycol:hover .daybar {
+  opacity: 1;
+  background: var(--admin-gold);
+}
+
+#content .dayaxis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: var(--admin-muted);
+}
+
+/* Ranked bar lists */
+
+#content .barlist {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#content .barlist-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+}
+
+#content .barlist-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 650;
+  color: var(--admin-text);
+}
+
+#content .barlist-num {
+  flex: 0 0 auto;
+  color: var(--admin-muted);
+}
+
+#content .barlist-track {
+  height: 8px;
+  margin-top: 5px;
+  border-radius: 99px;
+  background: var(--admin-green-light);
+  overflow: hidden;
+}
+
+#content .barlist-fill {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: var(--admin-green);
+}
+
+/* Small tables and status pills */
+
+#content .mini-table {
+  min-width: 0;
+}
+
+#content .pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: #eef1ef;
+  color: #53635a;
+  font-size: 11px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+#content .pill-requested,
+#content .pill-new { background: #fbf1da; color: #9a7020; }
+#content .pill-contacted,
+#content .pill-replied { background: #e3f0fb; color: #1c6f9e; }
+#content .pill-confirmed,
+#content .pill-paid,
+#content .pill-closed { background: var(--admin-green-light); color: var(--admin-green); }
+#content .pill-cancelled { background: #fde8e6; color: #b83a32; }
+
+/* Notices */
+
+#content .notice {
+  margin: 14px 0;
+  padding: 14px 16px;
+  border: 1px solid #f0dfb2;
+  border-radius: 12px;
+  background: #fff8e6;
+  color: #6b5316;
+  font-size: 13.5px;
+}
+
+#content .notice p {
+  margin: 6px 0 0;
+}
+
+#content .notice small {
+  display: block;
+  margin-top: 6px;
+  color: #8a7a4a;
+}
+
+#content .dash-panel .mini {
+  margin-top: 14px;
+  padding: 8px 14px;
+  border: 1px solid #cfe5d8;
+  border-radius: 9px;
+  background: var(--admin-green-light);
+  color: var(--admin-green);
+  font-weight: 700;
+}
+
+@media (max-width: 768px) {
+  #content .dash-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  #content .dash-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+  }
+
+  #content .dash-cols {
+    grid-template-columns: 1fr;
+  }
+
+  #content .daybars {
+    height: 120px;
+  }
 }
